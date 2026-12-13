@@ -25,7 +25,7 @@ function VerdictBadge({ label, verdict }: { label: string; verdict: AuthVerdict 
 
 export function HeaderAnalyzerPage() {
   useDocumentMeta({
-    title: 'Private Email Header Analyzer (SPF, DKIM, DMARC & Hop Trace) — MailScope',
+    title: 'Private Email Header Analyzer (SPF, DKIM, DMARC & Hop Trace) — MailScopeDNS',
     description:
       'Analyze raw email headers 100% locally in your browser. Inspect SPF, DKIM, DMARC verdicts, From/Return-Path spoofing mismatches, and hop-by-hop SMTP delays.',
   });

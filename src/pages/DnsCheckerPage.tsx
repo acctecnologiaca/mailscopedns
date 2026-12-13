@@ -18,7 +18,7 @@ const RECORD_TYPES: Array<{ label: string; type: DnsRecordType; prefix?: string 
 
 export function DnsCheckerPage() {
   useDocumentMeta({
-    title: 'Live Multi-Resolver DNS Propagation Checker — MailScope',
+    title: 'Live Multi-Resolver DNS Propagation Checker — MailScopeDNS',
     description:
       'Compare live DNS records across Google Public DNS, Cloudflare 1.1.1.1, and Alibaba DNS in real time to verify SPF, DMARC, MX, and A record propagation.',
   });

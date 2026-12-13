@@ -38,7 +38,7 @@ const KIT_FILES = [
 
 export function FixKitPage() {
   useDocumentMeta({
-    title: 'Free Agency Email Deliverability Fix Kit — MailScope',
+    title: 'Free Agency Email Deliverability Fix Kit — MailScopeDNS',
     description:
       'Download our free 5-file Email Deliverability Fix Kit: client audit templates, registrar DNS checklists, 30-day DMARC SOP, SPF cheat sheet, and warmup schedule.',
   });

@@ -6,7 +6,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function GeneratorPage() {
   useDocumentMeta({
-    title: 'Interactive SPF & DMARC Record Generator — MailScope',
+    title: 'Interactive SPF & DMARC Record Generator — MailScopeDNS',
     description:
       'Build syntax-error-free SPF and DMARC DNS records. Select your email tools (Google Workspace, Microsoft 365, Shopify, Klaviyo) and monitor the 10-lookup budget live.',
   });

@@ -78,7 +78,7 @@ function LookupTreeBranch({ node, depth = 0 }: { node: SpfLookupNode; depth?: nu
 
 function buildMarkdownReport(audit: DomainAuditResult): string {
   const lines: string[] = [
-    `# MailScope Email Deliverability Audit: ${audit.domain}`,
+    `# MailScopeDNS Email Deliverability Audit: ${audit.domain}`,
     `- **Score:** ${audit.score}/100 (Grade ${audit.grade})`,
     `- **Mail Provider:** ${audit.mailProvider}`,
     `- **DNS Host:** ${audit.dnsHost}`,
@@ -131,8 +131,8 @@ export function HomeAuditPage() {
 
   useDocumentMeta({
     title: audit
-      ? `${audit.domain} Email Audit (${audit.score}/100) — MailScope`
-      : 'MailScope — Free Email Deliverability, SPF, DKIM, DMARC & DNS Audit',
+      ? `${audit.domain} Email Audit (${audit.score}/100) — MailScopeDNS`
+      : 'MailScopeDNS — Free Email Deliverability, SPF, DKIM, DMARC & DNS Audit',
     description:
       'Instant email deliverability and domain DNS health check. Audit SPF recursive lookups, DMARC policies, DKIM selectors, MX records, and get copy-paste DNS fixes in seconds.',
   });
@@ -755,7 +755,7 @@ export function HomeAuditPage() {
               Recursive 10-Lookup SPF Check
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Other tools miss nested includes. MailScope walks every include and redirect to warn
+              Other tools miss nested includes. MailScopeDNS walks every include and redirect to warn
               you before you hit the RFC 7208 10-lookup PermError limit.
             </p>
           </div>

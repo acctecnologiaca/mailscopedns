@@ -15,8 +15,8 @@ export function GuideDetailPage() {
   const [quickDomain, setQuickDomain] = useState('');
 
   useDocumentMeta({
-    title: guide ? `${guide.title} — MailScope` : 'Guide Not Found — MailScope',
-    description: guide?.metaDescription ?? 'MailScope email deliverability guide.',
+    title: guide ? `${guide.title} — MailScopeDNS` : 'Guide Not Found — MailScopeDNS',
+    description: guide?.metaDescription ?? 'MailScopeDNS email deliverability guide.',
     jsonLd: guide
       ? {
           '@context': 'https://schema.org',

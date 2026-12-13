@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, ShieldCheck, X, Sparkles } from 'lucide-react';
+import { Menu, X, Sparkles } from 'lucide-react';
 import { SEO_GUIDES } from '../data/guides';
 
 interface LayoutProps {
@@ -23,12 +23,14 @@ export function Layout({ children }: LayoutProps) {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
+            <img
+              src="/mailscope-logo.png"
+              alt="MailScopeDNS logo"
+              className="h-9 w-9 rounded-lg object-cover shadow-sm"
+            />
             <div>
               <span className="text-lg font-extrabold tracking-tight text-slate-900">
-                Mail<span className="text-blue-600">Scope</span>
+                MailScope<span className="text-blue-600">DNS</span>
               </span>
               <span className="ml-2 hidden rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:inline-block">
                 Free Tools
@@ -109,8 +111,12 @@ export function Layout({ children }: LayoutProps) {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3 sm:px-6">
           <div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-blue-600" />
-              <span className="font-bold text-slate-900">MailScope</span>
+              <img
+                src="/mailscope-logo.png"
+                alt="MailScopeDNS logo"
+                className="h-6 w-6 rounded-md object-cover"
+              />
+              <span className="font-bold text-slate-900">MailScopeDNS</span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-slate-500">
               Fast, browser-based email deliverability, SPF/DMARC/DKIM diagnostics, and DNS
@@ -167,7 +173,7 @@ export function Layout({ children }: LayoutProps) {
         </div>
 
         <div className="mx-auto mt-8 max-w-6xl border-t border-slate-100 px-4 pt-6 text-xs text-slate-400 sm:px-6">
-          © {new Date().getFullYear()} MailScope. Live DNS queries powered by public DNS-over-HTTPS
+          © {new Date().getFullYear()} MailScopeDNS. Live DNS queries powered by public DNS-over-HTTPS
           resolvers.
         </div>
       </footer>

@@ -5,7 +5,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function GuidesIndexPage() {
   useDocumentMeta({
-    title: 'Email Deliverability & DNS Setup Guides — MailScope',
+    title: 'Email Deliverability & DNS Setup Guides — MailScopeDNS',
     description:
       'Step-by-step SPF, DKIM, and DMARC setup guides for Google Workspace, Microsoft 365, Shopify, GoDaddy, and Cloudflare.',
   });
