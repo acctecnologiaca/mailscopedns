@@ -24,7 +24,7 @@ export function Layout({ children }: LayoutProps) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src="/mailscope-logo.png"
+              src="/favicon.svg"
               alt="MailScopeDNS logo"
               className="h-9 w-9 rounded-lg object-cover shadow-sm"
             />
@@ -112,7 +112,7 @@ export function Layout({ children }: LayoutProps) {
           <div>
             <div className="flex items-center gap-2">
               <img
-                src="/mailscope-logo.png"
+                src="/favicon.svg"
                 alt="MailScopeDNS logo"
                 className="h-6 w-6 rounded-md object-cover"
               />
