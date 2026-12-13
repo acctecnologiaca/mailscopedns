@@ -1,0 +1,31 @@
+Day,Phase,Target Daily Emails,Target Reply Rate %,Primary Action,Deliverability Checkpoint
+1,Foundation,5,60%,Verify SPF/DKIM/DMARC pass on MailScope,All auth checks green before sending
+2,Foundation,8,55%,Send plain-text emails to engaged contacts or warmup peers,Zero bounces (<1%)
+3,Foundation,10,50%,Keep links/images out of initial warmup messages,Check spam folder placement
+4,Foundation,12,50%,Reply to incoming threads to build 2-way engagement,Verify Header Analyzer shows DMARC=pass
+5,Foundation,15,45%,Maintain consistent daily sending window,Monitor bounce rate (<2%)
+6,Foundation,18,45%,Vary subject lines and message copy naturally,Zero spam complaints
+7,Foundation,20,45%,End of Week 1 review: check Google Postmaster Tools,Domain reputation healthy
+8,Ramp-Up,25,40%,Gradually introduce 1 clean signature link (no URL shorteners),Check DKIM alignment
+9,Ramp-Up,30,40%,Continue 2-way conversations and replies,Bounce rate <1.5%
+10,Ramp-Up,35,40%,Verify custom tracking domain uses HTTPS if enabled,No blacklists triggered
+11,Ramp-Up,40,35%,Prune any unengaged or invalid addresses before sending,Keep hard bounces near 0%
+12,Ramp-Up,45,35%,Keep HTML lightweight (text-heavy ratio),Confirm inbox placement
+13,Ramp-Up,50,35%,Monitor DMARC aggregate (rua) reports for anomalies,Upgrade DMARC to p=quarantine if clean
+14,Ramp-Up,55,35%,End of Week 2 review: audit domain on mailscopedns.com,Score >= 85/100
+15,Scaling,65,30%,Begin targeted campaign segments (warmest leads first),Spam complaint rate <0.1%
+16,Scaling,75,30%,Include clear one-click unsubscribe header for bulk mail,Required by Gmail/Yahoo
+17,Scaling,85,30%,Throttle sending evenly across business hours,Avoid sudden volume spikes
+18,Scaling,95,30%,Review reply sentiment and remove opt-outs immediately,Zero manual spam flags
+19,Scaling,110,25%,Split marketing vs transactional traffic onto subdomains if needed,Protect primary domain rep
+20,Scaling,125,25%,Check SPF lookup count stays <= 8/10,Avoid PermError
+21,Scaling,140,25%,End of Week 3 review: verify DMARC reports clean,Prepare for p=reject
+22,Steady State,155,25%,Maintain steady daily cadence (no 5x weekend-to-Monday jumps),Consistent sender profile
+23,Steady State,170,25%,Clean bounced/unopened leads weekly,List hygiene active
+24,Steady State,185,25%,Keep warmup/engagement running at 10-15% of volume,Buffers negative signals
+25,Steady State,200,25%,Verify TLS encryption across all hops via Header Analyzer,ESMTPS / TLS 1.2+
+26,Steady State,220,25%,Upgrade DMARC policy to p=reject if all senders aligned,Full spoofing protection
+27,Steady State,240,25%,Monitor Postmaster spam rate (<0.10% ideal / <0.30% max),Stay well below threshold
+28,Steady State,260,25%,Audit MX/SPF/DMARC/DKIM after any DNS or tool changes,Regression check
+29,Steady State,280,25%,Document active sending tools and SPF owners,Prevent shadow IT senders
+30,Steady State,300,25%,30-Day Graduation: full production cadence unlocked,Ongoing weekly monitoring

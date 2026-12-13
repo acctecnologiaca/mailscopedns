@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MailScope — Free Email Deliverability, SPF, DKIM, DMARC & DNS Audit</title>
+    <meta
+      name="description"
+      content="Instant email deliverability and domain DNS health check. Audit SPF recursive lookups, DMARC policies, DKIM selectors, MX records, and get copy-paste DNS fixes in seconds."
+    />
+    <link rel="canonical" href="https://mailscopedns.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailscopedns.com/" />
+    <meta property="og:title" content="MailScope — Free Email Deliverability, SPF, DKIM, DMARC & DNS Audit" />
+    <meta
+      property="og:description"
+      content="Instant email deliverability and domain DNS health check. Audit SPF recursive lookups, DMARC policies, DKIM selectors, MX records, and get copy-paste DNS fixes in seconds."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="text/javascript">
+      // Single Page App redirect decoder for static hosting (404.html)
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

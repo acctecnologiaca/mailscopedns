@@ -1,0 +1,299 @@
+export interface GuideRecordTemplate {
+  label: string;
+  type: 'TXT' | 'CNAME' | 'MX';
+  host: string;
+  value: string;
+}
+
+export interface GuideFaq {
+  question: string;
+  answer: string;
+}
+
+export interface SeoGuide {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  badge: string;
+  readTime: string;
+  intro: string;
+  defaultAuditDomain: string;
+  steps: Array<{ heading: string; body: string }>;
+  records: GuideRecordTemplate[];
+  faqs: GuideFaq[];
+}
+
+export const SEO_GUIDES: SeoGuide[] = [
+  {
+    slug: 'google-workspace-dmarc-spf-setup',
+    title: 'Google Workspace SPF, DKIM & DMARC Setup Guide (2026)',
+    metaDescription:
+      'Step-by-step guide to configuring SPF, 2048-bit DKIM, and DMARC for Google Workspace so your business emails stop landing in Gmail spam.',
+    badge: 'Google Workspace',
+    readTime: '4 min read',
+    intro:
+      'Google and Yahoo require all domains sending bulk or business email to publish valid SPF, DKIM, and DMARC records. Here is the exact DNS setup for Google Workspace.',
+    defaultAuditDomain: 'google.com',
+    steps: [
+      {
+        heading: '1. Publish the Google Workspace SPF Record',
+        body: 'Add a single TXT record on your root domain (@) authorizing Google mail servers. If you already have an SPF record for Mailchimp or Shopify, merge them into one record instead of creating a second TXT record.',
+      },
+      {
+        heading: '2. Generate & Activate 2048-bit DKIM in Google Admin',
+        body: 'Open admin.google.com → Apps → Google Workspace → Gmail → Authenticate email. Generate a 2048-bit key (selector "google"), add the TXT record at google._domainkey, wait 10 minutes, and click "Start authentication".',
+      },
+      {
+        heading: '3. Add a DMARC Record at _dmarc',
+        body: 'Start with p=none for 2 weeks to monitor aggregate reports, then upgrade to p=quarantine or p=reject to block spoofing and improve inbox placement.',
+      },
+    ],
+    records: [
+      {
+        label: 'Google Workspace SPF',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.google.com ~all',
+      },
+      {
+        label: 'Starter DMARC Policy',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many DNS lookups does include:_spf.google.com use?',
+        answer:
+          'Google Workspace SPF typically consumes 3 to 4 recursive DNS lookups out of your 10-lookup budget.',
+      },
+      {
+        question: 'Why does Gmail still say DKIM is not active after adding the TXT record?',
+        answer:
+          'You must return to the Google Admin Console and click "Start authentication" after DNS propagation finishes.',
+      },
+    ],
+  },
+  {
+    slug: 'microsoft-365-email-authentication',
+    title: 'Microsoft 365 (Exchange Online) SPF, DKIM & DMARC Fix Guide',
+    metaDescription:
+      'Fix Microsoft 365 email deliverability issues. Exact SPF include, dual CNAME DKIM selectors (selector1 & selector2), and DMARC setup.',
+    badge: 'Microsoft 365',
+    readTime: '4 min read',
+    intro:
+      'Microsoft 365 uses two rotating CNAME records for DKIM (selector1 and selector2) and requires strict SPF + DMARC alignment to pass modern spam filters.',
+    defaultAuditDomain: 'microsoft.com',
+    steps: [
+      {
+        heading: '1. Configure Microsoft 365 SPF',
+        body: 'Ensure your root TXT record includes spf.protection.outlook.com. Never publish two separate v=spf1 records on the same domain.',
+      },
+      {
+        heading: '2. Publish Selector1 & Selector2 CNAMEs',
+        body: 'In the Microsoft 365 Defender portal (Email authentication → DKIM), copy the two CNAME targets for selector1._domainkey and selector2._domainkey, add them to your DNS, and toggle DKIM signing to Enabled.',
+      },
+      {
+        heading: '3. Enforce DMARC',
+        body: 'Publish your _dmarc TXT record with an aggregate reporting mailbox so you can verify all third-party tools pass alignment.',
+      },
+    ],
+    records: [
+      {
+        label: 'Microsoft 365 SPF',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:spf.protection.outlook.com ~all',
+      },
+      {
+        label: 'Microsoft 365 DMARC',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does Microsoft 365 use TXT or CNAME for DKIM?',
+        answer:
+          'Microsoft 365 uses two CNAME records (selector1._domainkey and selector2._domainkey) so Microsoft can rotate keys automatically.',
+      },
+    ],
+  },
+  {
+    slug: 'shopify-email-deliverability-fix',
+    title: 'Shopify Email Authentication Fix: Stop Order Emails Going to Spam',
+    metaDescription:
+      'Fix Shopify order confirmations and marketing emails landing in spam. Authenticate your custom domain with Shopify DKIM CNAMEs, SPF, and DMARC.',
+    badge: 'E-commerce',
+    readTime: '3 min read',
+    intro:
+      'Since Gmail and Yahoo tightened sender rules, unauthenticated Shopify stores see order confirmations and abandoned-cart emails flagged as spam. Authenticate your domain in 5 minutes.',
+    defaultAuditDomain: 'shopify.com',
+    steps: [
+      {
+        heading: '1. Authenticate Domain in Shopify Settings',
+        body: 'Go to Shopify Admin → Settings → Notifications → Sender email → Authenticate your domain. Shopify will give you 4 CNAME records to paste into your DNS.',
+      },
+      {
+        heading: '2. Include Shopify in Your Root SPF Record',
+        body: 'Add include:shops.shopify.com to your existing v=spf1 record alongside your business email provider (such as Google Workspace or Zoho).',
+      },
+      {
+        heading: '3. Verify DMARC Policy',
+        body: 'Ensure a _dmarc TXT record exists on your domain. Without DMARC, Gmail may reject or quarantine automated store notifications.',
+      },
+    ],
+    records: [
+      {
+        label: 'Shopify + Google Workspace Combined SPF',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.google.com include:shops.shopify.com ~all',
+      },
+      {
+        label: 'Store DMARC Record',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I use a @gmail.com sender email on Shopify?',
+        answer:
+          'No. Sending store notifications from @gmail.com fails DMARC alignment. Always use a custom domain address like support@yourstore.com.',
+      },
+    ],
+  },
+  {
+    slug: 'fix-spf-too-many-dns-lookups',
+    title: 'How to Fix "SPF Too Many DNS Lookups" (10-Lookup PermError)',
+    metaDescription:
+      'Learn why SPF fails when exceeding 10 DNS lookups (RFC 7208) and how to fix PermError using subdomain delegation, IP flattening, and cleanup.',
+    badge: 'SPF Deep Dive',
+    readTime: '5 min read',
+    intro:
+      'RFC 7208 limits every SPF evaluation to a maximum of 10 DNS-querying mechanisms (include, a, mx, ptr, exists, redirect). Exceeding 10 causes an instant PermError and breaks deliverability.',
+    defaultAuditDomain: 'hubspot.com',
+    steps: [
+      {
+        heading: '1. Audit Nested Includes with MailScope',
+        body: 'A single include: like HubSpot or Salesforce can secretly trigger 2 to 4 nested lookups. Run our Email Audit to view the exact recursive lookup tree.',
+      },
+      {
+        heading: '2. Remove Legacy & Redundant Mechanisms',
+        body: 'Delete tools you no longer use, remove unnecessary "a" and "mx" tokens if you send via cloud providers, and never use the deprecated "ptr" mechanism.',
+      },
+      {
+        heading: '3. Isolate Marketing Tools on Subdomains',
+        body: 'Instead of cramming Klaviyo, Mailchimp, and SendGrid onto your root domain, send marketing from mail.yourdomain.com with its own clean SPF record.',
+      },
+    ],
+    records: [
+      {
+        label: 'Lean Root SPF Example',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.google.com include:sendgrid.net ~all',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do ip4 and ip6 mechanisms count toward the 10-lookup limit?',
+        answer: 'No. Static ip4: and ip6: mechanisms cost 0 DNS lookups.',
+      },
+    ],
+  },
+  {
+    slug: 'godaddy-dmarc-spf-record-guide',
+    title: 'How to Add SPF & DMARC Records in GoDaddy DNS',
+    metaDescription:
+      'Exact GoDaddy DNS host formatting guide for SPF (@) and DMARC (_dmarc) TXT records so you never accidentally create _dmarc.yourdomain.com.yourdomain.com.',
+    badge: 'GoDaddy DNS',
+    readTime: '3 min read',
+    intro:
+      'GoDaddy automatically appends your domain name to the Host/Name field. Typing the full domain into the Host box is the #1 reason GoDaddy DMARC records fail to validate.',
+    defaultAuditDomain: 'godaddy.com',
+    steps: [
+      {
+        heading: '1. Open GoDaddy DNS Management',
+        body: 'Log in to GoDaddy → My Products → DNS → Manage Zones and select your domain.',
+      },
+      {
+        heading: '2. Use "@" for Root SPF (Not Your Domain Name)',
+        body: 'Select Type: TXT, Name: @, Value: your v=spf1 string, TTL: 1 Hour. If a v=spf1 record already exists, edit it instead of adding a duplicate.',
+      },
+      {
+        heading: '3. Use "_dmarc" for DMARC (Not "_dmarc.yourdomain.com")',
+        body: 'Select Type: TXT, Name: _dmarc, Value: your v=DMARC1 string. GoDaddy automatically appends your domain.',
+      },
+    ],
+    records: [
+      {
+        label: 'GoDaddy Host: @',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.google.com ~all',
+      },
+      {
+        label: 'GoDaddy Host: _dmarc',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long does GoDaddy DNS take to update?',
+        answer: 'Usually 15 to 60 minutes. Use our Live DNS Checker to verify propagation across Google and Cloudflare resolvers.',
+      },
+    ],
+  },
+  {
+    slug: 'cloudflare-email-dns-setup',
+    title: 'Cloudflare DNS Email Setup: SPF, DKIM, DMARC & Proxy Rules',
+    metaDescription:
+      'Configure SPF, DKIM, and DMARC in Cloudflare DNS without breaking mail delivery. Learn which records must stay DNS-only (grey cloud).',
+    badge: 'Cloudflare DNS',
+    readTime: '3 min read',
+    intro:
+      'Cloudflare is one of the fastest DNS hosts available, but enabling the orange proxy cloud on mail-related CNAMEs or A records can silently break email delivery.',
+    defaultAuditDomain: 'cloudflare.com',
+    steps: [
+      {
+        heading: '1. Keep Mail Hostnames Grey-Clouded (DNS Only)',
+        body: 'Any CNAME used for DKIM (like selector1._domainkey or Shopify CNAMEs) or A record like mail.yourdomain.com MUST be set to DNS Only (grey cloud), never Proxied.',
+      },
+      {
+        heading: '2. Add SPF & DMARC TXT Records',
+        body: 'TXT records in Cloudflare are always DNS-only. Paste your v=spf1 record at @ and your v=DMARC1 record at _dmarc.',
+      },
+      {
+        heading: '3. Verify Instantly',
+        body: 'Cloudflare DNS updates propagate globally in under 30 seconds. Run a MailScope audit immediately to confirm.',
+      },
+    ],
+    records: [
+      {
+        label: 'Cloudflare Root SPF',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.google.com ~all',
+      },
+      {
+        label: 'Cloudflare DMARC',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=reject; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Should DKIM CNAME records be proxied in Cloudflare?',
+        answer: 'Never. DKIM CNAMEs must always be set to DNS Only (grey cloud) so mail servers can resolve the public key.',
+      },
+    ],
+  },
+];
