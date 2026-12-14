@@ -296,4 +296,71 @@ export const SEO_GUIDES: SeoGuide[] = [
       },
     ],
   },
+  {
+    slug: 'proton-mail-custom-domain-spf-dkim-dmarc',
+    title: 'Proton Mail Custom Domain Setup: MX, SPF, DKIM & DMARC Guide (2026)',
+    metaDescription:
+      'Step-by-step DNS setup guide for Proton Mail custom domains. Exact MX records, SPF include (_spf.protonmail.ch), 3 rotating DKIM CNAMEs, and DMARC policy.',
+    badge: 'Proton Mail',
+    readTime: '4 min read',
+    intro:
+      'Proton Mail brings end-to-end encrypted email to your own custom domain. To ensure reliable inbox placement and pass Gmail/Yahoo sender requirements, you must configure Proton’s MX, SPF, three rotating DKIM CNAMEs, and DMARC records.',
+    defaultAuditDomain: 'proton.me',
+    steps: [
+      {
+        heading: '1. Verify Domain Ownership & Publish Proton MX Records',
+        body: 'In Proton Mail Settings → Domain names → Add domain, copy the protonmail-verification TXT record onto @. Then add both Proton Mail Exchange servers: priority 10 pointing to mail.protonmail.ch and priority 20 pointing to mailsec.protonmail.ch.',
+      },
+      {
+        heading: '2. Publish the Proton Mail SPF Record',
+        body: 'Add a single TXT record on @ containing include:_spf.protonmail.ch. If you also send transactional or newsletter emails from another tool (e.g., Shopify or Postmark), merge them into the same v=spf1 record.',
+      },
+      {
+        heading: '3. Add All 3 Rotating DKIM CNAME Records',
+        body: 'Proton Mail uses three rotating DKIM CNAMEs (protonmail._domainkey, protonmail2._domainkey, and protonmail3._domainkey). If you use Cloudflare DNS, make sure all three CNAME records are set to DNS Only (grey cloud), never Proxied.',
+      },
+      {
+        heading: '4. Enable DMARC at _dmarc',
+        body: 'Start with p=none or p=quarantine and include a rua=mailto: address to monitor aggregate reports before moving to full p=reject enforcement.',
+      },
+    ],
+    records: [
+      {
+        label: 'Proton Mail Primary MX (Priority 10)',
+        type: 'MX',
+        host: '@',
+        value: '10 mail.protonmail.ch',
+      },
+      {
+        label: 'Proton Mail Backup MX (Priority 20)',
+        type: 'MX',
+        host: '@',
+        value: '20 mailsec.protonmail.ch',
+      },
+      {
+        label: 'Proton Mail SPF',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.protonmail.ch ~all',
+      },
+      {
+        label: 'Proton Mail DMARC',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why does Proton Mail ask for 3 DKIM CNAME records instead of 1?',
+        answer:
+          'Proton automatically rotates DKIM keys across protonmail, protonmail2, and protonmail3 for stronger cryptographic security without manual DNS edits.',
+      },
+      {
+        question: 'How many SPF DNS lookups does include:_spf.protonmail.ch use?',
+        answer:
+          'Proton Mail SPF is very lightweight and uses only 1 DNS lookup out of your 10-lookup RFC 7208 budget.',
+      },
+    ],
+  },
 ];

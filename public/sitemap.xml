@@ -48,4 +48,8 @@
     <loc>https://mailscopedns.com/guides/cloudflare-email-dns-setup</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://mailscopedns.com/guides/proton-mail-custom-domain-spf-dkim-dmarc</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

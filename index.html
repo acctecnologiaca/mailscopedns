@@ -44,7 +44,27 @@
     </script>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:760px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+        <h1>MailScopeDNS — Free Email Deliverability, SPF, DKIM, DMARC &amp; DNS Audit</h1>
+        <p>
+          MailScopeDNS is a live browser-based email security and DNS diagnostic suite. Audit MX routing,
+          recursive SPF 10-lookup limits (RFC 7208), DMARC enforcement, DKIM selectors, MTA-STS, TLS-RPT,
+          BIMI, and CAA records, and get copy-paste DNS fixes for your registrar.
+        </p>
+        <nav>
+          <ul>
+            <li><a href="/generator">Interactive SPF &amp; DMARC Record Generator</a></li>
+            <li><a href="/headers">Private Client-Side Email Header Analyzer</a></li>
+            <li><a href="/dns">Live Multi-Resolver DNS Propagation Checker</a></li>
+            <li><a href="/guides">Email Authentication &amp; DNS Setup Guides</a></li>
+            <li><a href="/guides/proton-mail-custom-domain-spf-dkim-dmarc">Proton Mail Custom Domain Setup: MX, SPF, DKIM &amp; DMARC Guide</a></li>
+            <li><a href="/guides/google-workspace-dmarc-spf-setup">Google Workspace SPF, DKIM &amp; DMARC Setup Guide</a></li>
+            <li><a href="/kit">Free Agency Email Deliverability Fix Kit</a></li>
+          </ul>
+        </nav>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
