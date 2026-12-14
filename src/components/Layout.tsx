@@ -123,6 +123,15 @@ export function Layout({ children }: LayoutProps) {
               troubleshooting. Zero server storage — headers and lookups stay private in your
               browser.
             </p>
+            <p className="mt-3 text-xs text-slate-500">
+              Contact:{' '}
+              <a
+                href="mailto:contact@mailscopedns.com"
+                className="font-medium text-blue-600 hover:underline"
+              >
+                contact@mailscopedns.com
+              </a>
+            </p>
           </div>
 
           <div>
@@ -151,6 +160,11 @@ export function Layout({ children }: LayoutProps) {
               <li>
                 <Link to="/kit" className="hover:text-blue-600">
                   Free Email Deliverability Fix Kit
+                </Link>
+              </li>
+              <li>
+                <Link to="/sponsor" className="hover:text-blue-600">
+                  Contact &amp; Sponsorships
                 </Link>
               </li>
             </ul>

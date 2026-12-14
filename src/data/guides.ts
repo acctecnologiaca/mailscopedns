@@ -363,4 +363,114 @@ export const SEO_GUIDES: SeoGuide[] = [
       },
     ],
   },
+  {
+    slug: 'fix-gmail-550-5-7-26-error',
+    title: 'How to Fix Gmail Error 550-5.7.26 (Unauthenticated Email Blocked)',
+    metaDescription:
+      'Fix Gmail bounce error 550-5.7.26 "This mail has been blocked because the sender is unauthenticated". Step-by-step SPF, DKIM, and DMARC fix guide.',
+    badge: 'Gmail Error',
+    readTime: '4 min read',
+    intro:
+      'Gmail rejects or bounces messages with error 550-5.7.26 when your sending domain lacks valid SPF or DKIM authentication—or fails DMARC alignment under Google’s sender requirements.',
+    defaultAuditDomain: 'gmail.com',
+    steps: [
+      {
+        heading: '1. Audit Your Domain in MailScopeDNS',
+        body: 'Run your sending domain at mailscopedns.com to see immediately whether SPF, DKIM, or DMARC is missing, invalid, or exceeding the 10-DNS-lookup limit.',
+      },
+      {
+        heading: '2. Fix Your SPF Record (Single Record, <= 10 Lookups)',
+        body: 'Ensure you have only one TXT record starting with v=spf1 on @, that it includes your actual mail sender (e.g., _spf.google.com or sendgrid.net), and that total recursive DNS lookups stay at 10 or fewer.',
+      },
+      {
+        heading: '3. Enable 2048-bit DKIM Signing',
+        body: 'Generate a DKIM key inside your email provider’s admin panel, publish the TXT or CNAME record under _domainkey, and click Activate/Start Authentication.',
+      },
+      {
+        heading: '4. Publish a Valid _dmarc Record',
+        body: 'Gmail requires a DMARC record at _dmarc.yourdomain.com (at minimum p=none; rua=mailto:...) for bulk and automated senders.',
+      },
+    ],
+    records: [
+      {
+        label: 'Google Workspace SPF Example',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.google.com ~all',
+      },
+      {
+        label: 'Required DMARC Baseline',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why did Gmail return 550-5.7.26 if I already have an SPF record?',
+        answer:
+          'Common causes include having two separate v=spf1 records (PermError), exceeding 10 DNS lookups, or sending from a third-party app (like Shopify or a CRM) that is missing from your SPF and DKIM.',
+      },
+      {
+        question: 'Does passing SPF alone fix 550-5.7.26?',
+        answer:
+          'For bulk senders (5,000+ emails/day), Google requires BOTH SPF and DKIM plus a DMARC record with alignment. Even for smaller senders, having both SPF and DKIM active prevents bounces.',
+      },
+    ],
+  },
+  {
+    slug: 'klaviyo-spf-dkim-dmarc-setup',
+    title: 'Klaviyo Dedicated Sending Domain: SPF, DKIM & DMARC Setup Guide (2026)',
+    metaDescription:
+      'Set up a Klaviyo branded sending domain with proper DKIM CNAMEs, SPF alignment, and DMARC so your e-commerce campaigns stay out of Gmail and Yahoo spam.',
+    badge: 'Klaviyo',
+    readTime: '4 min read',
+    intro:
+      'Sending Klaviyo campaigns from a shared domain hurts inbox placement and fails DMARC alignment. Configuring a dedicated sending subdomain (such as send.yourdomain.com) gives you full DKIM and SPF alignment.',
+    defaultAuditDomain: 'klaviyo.com',
+    steps: [
+      {
+        heading: '1. Create a Branded Sending Subdomain in Klaviyo',
+        body: 'In Klaviyo Settings → Domains and Hosting → Add sending domain, enter your root domain and a dedicated subdomain like send.yourdomain.com (separate from your main corporate email).',
+      },
+      {
+        heading: '2. Publish Klaviyo’s 4 DNS Records (Keep Cloudflare Grey-Clouded)',
+        body: 'Add the 3 CNAME records and 1 TXT verification record provided by Klaviyo into your DNS host. If you use Cloudflare, set all CNAME records to DNS Only (grey cloud).',
+      },
+      {
+        heading: '3. Verify Root Domain DMARC Policy',
+        body: 'Klaviyo’s dedicated sending domain aligns Return-Path and DKIM with your root domain. Ensure your root _dmarc record is published with a valid rua reporting address.',
+      },
+      {
+        heading: '4. Warm Up Your New Sending Subdomain',
+        body: 'Start by sending your first campaigns to your most engaged 30-day openers and clickers before scaling to your full subscriber list.',
+      },
+    ],
+    records: [
+      {
+        label: 'Root Domain DMARC for E-commerce',
+        type: 'TXT',
+        host: '_dmarc',
+        value: 'v=DMARC1; p=quarantine; rua=mailto:dmarc@yourdomain.com; pct=100',
+      },
+      {
+        label: 'Optional Root SPF with Klaviyo',
+        type: 'TXT',
+        host: '@',
+        value: 'v=spf1 include:_spf.google.com include:klaviyo.com ~all',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do I still need include:klaviyo.com in my root SPF if I use a branded sending domain?',
+        answer:
+          'When you use Klaviyo’s dedicated sending subdomain, Klaviyo manages SPF on that subdomain via CNAME/NS delegation—saving root SPF lookups.',
+      },
+      {
+        question: 'Why does Klaviyo DNS verification fail on Cloudflare?',
+        answer:
+          'Almost always because one of the CNAME records was left Proxied (orange cloud). Switch all Klaviyo CNAMEs to DNS Only (grey cloud).',
+      },
+    ],
+  },
 ];

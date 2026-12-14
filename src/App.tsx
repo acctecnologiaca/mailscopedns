@@ -7,6 +7,7 @@ import { DnsCheckerPage } from './pages/DnsCheckerPage';
 import { GuidesIndexPage } from './pages/GuidesIndexPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
 import { FixKitPage } from './pages/FixKitPage';
+import { SponsorPage } from './pages/SponsorPage';
 
 export function App() {
   return (
@@ -21,6 +22,7 @@ export function App() {
           <Route path="/guides" element={<GuidesIndexPage />} />
           <Route path="/guides/:slug" element={<GuideDetailPage />} />
           <Route path="/kit" element={<FixKitPage />} />
+          <Route path="/sponsor" element={<SponsorPage />} />
           <Route path="*" element={<HomeAuditPage />} />
         </Routes>
       </Layout>
