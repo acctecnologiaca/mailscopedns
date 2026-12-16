@@ -38,12 +38,11 @@ export const PARTNERS: Record<string, PartnerRecommendation> = {
   deliverabilityWarmup: {
     id: 'email-warmup',
     badge: 'Recommended Partner',
-    title: 'Warm Up New Domains & Protect Inbox Placement',
+    title: 'Warmy.io — Automated Email Warmup & Inbox Placement',
     description:
-      'Sending cold outreach or transactional campaigns on a fresh domain? Automated inbox warmup builds sender reputation safely.',
-    ctaLabel: 'See Warmup Tools',
-    // TODO: Replace with your Mailreach / Warmy / Instantly affiliate URL
-    url: 'https://www.mailreach.co/?via=mailscopedns',
+      'Fixing DNS is step one. Keep your emails out of spam and build domain reputation automatically with AI-powered inbox warmup and deliverability monitoring.',
+    ctaLabel: 'Try Warmy Free',
+    url: 'https://warmy.io?fpr=mailscopedns',
     category: 'warmup',
   },
   googleWorkspace: {

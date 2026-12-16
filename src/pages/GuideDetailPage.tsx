@@ -134,7 +134,7 @@ export function GuideDetailPage() {
       </section>
 
       <div className="mt-8">
-        <PartnerCard partner={PARTNERS.dmarcMonitoring} />
+        <PartnerCard partner={PARTNERS.deliverabilityWarmup} />
       </div>
 
       {/* FAQs */}

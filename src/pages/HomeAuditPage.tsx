@@ -198,12 +198,7 @@ export function HomeAuditPage() {
     setTimeout(() => setCopiedMd(false), 1800);
   };
 
-  const activePartner =
-    audit && (audit.dmarc.policy === 'none' || audit.dmarc.policy === 'missing')
-      ? PARTNERS.dmarcMonitoring
-      : audit && audit.mailProvider === 'No Mail Server Detected'
-        ? PARTNERS.googleWorkspace
-        : PARTNERS.deliverabilityWarmup;
+  const activePartner = PARTNERS.deliverabilityWarmup;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
