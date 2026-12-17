@@ -1,12 +1,27 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 
-interface DocumentMetaOptions {
+export interface DocumentMetaOptions {
   title: string;
   description: string;
   jsonLd?: Record<string, unknown> | null;
 }
 
+export interface SsrMetaCollector {
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, unknown> | null;
+}
+
+export const SsrMetaContext = createContext<SsrMetaCollector | null>(null);
+
 export function useDocumentMeta({ title, description, jsonLd }: DocumentMetaOptions) {
+  const ssrCollector = useContext(SsrMetaContext);
+  if (ssrCollector) {
+    ssrCollector.title = title;
+    ssrCollector.description = description;
+    ssrCollector.jsonLd = jsonLd ?? null;
+  }
+
   useEffect(() => {
     document.title = title;
 
