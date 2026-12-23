@@ -2,66 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mailscopedns.com/</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/generator</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/headers</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/dns</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/kit</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/google-workspace-dmarc-spf-setup</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/microsoft-365-email-authentication</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/shopify-email-deliverability-fix</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/fix-spf-too-many-dns-lookups</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/godaddy-dmarc-spf-record-guide</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/cloudflare-email-dns-setup</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/proton-mail-custom-domain-spf-dkim-dmarc</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/fix-gmail-550-5-7-26-error</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/guides/klaviyo-spf-dkim-dmarc-setup</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mailscopedns.com/sponsor</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
